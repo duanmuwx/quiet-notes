@@ -1,0 +1,69 @@
+:root {
+  color-scheme: light dark;
+  --preview-bg: light-dark(#f8f9fb, #111317);
+  --preview-fg: light-dark(#252830, #e2e5eb);
+  --preview-muted: light-dark(#676e79, #9fa7b3);
+  --preview-line: light-dark(#dce0e7, #2b3039);
+  --vscode-editor-background: light-dark(#ffffff, #1e1e1e);
+  --vscode-panel-background: light-dark(#ffffff, #1e1e1e);
+  --vscode-editor-foreground: light-dark(#333333, #d4d4d4);
+  --vscode-descriptionForeground: light-dark(#626973, #9d9d9d);
+  --vscode-panel-border: light-dark(#e2e2e2, #333333);
+  --vscode-toolbar-hoverBackground: light-dark(#ededed, #343434);
+  --vscode-focusBorder: light-dark(#2464a5, #77a8d9);
+  --vscode-font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  --vscode-editor-font-family: Consolas, "Microsoft YaHei", monospace;
+}
+body { margin: 0; background: var(--preview-bg); color: var(--preview-fg); font: 14px/1.6 var(--vscode-font-family); padding: 28px; }
+#quiet-notes-preview { max-width: 1120px; margin: 0 auto; }
+#quiet-notes-preview * { box-sizing: border-box; }
+#quiet-notes-preview .preview-heading { display: flex; gap: 24px; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+#quiet-notes-preview h1 { font-size: 23px; font-weight: 500; margin: 0 0 7px; }
+#quiet-notes-preview p { margin: 0; color: var(--preview-muted); }
+#quiet-notes-preview .preview-version { color: var(--preview-muted); white-space: nowrap; font-size: 12px; padding-top: 6px; }
+#quiet-notes-preview .preview-window { border: 1px solid var(--preview-line); border-radius: 9px; background: var(--vscode-editor-background); color: var(--vscode-editor-foreground); }
+#quiet-notes-preview .preview-title { display: flex; justify-content: space-between; padding: 8px 15px; border-bottom: 1px solid var(--vscode-panel-border); font-size: 12px; border-radius: 9px 9px 0 0; background: light-dark(#f0f0f0, #181818); }
+#quiet-notes-preview .preview-workspace { display: flex; min-width: 0; }
+#quiet-notes-preview .preview-rail { display: flex; flex-direction: column; gap: 24px; padding: 16px 12px; color: var(--preview-muted); border-right: 1px solid var(--vscode-panel-border); font-size: 19px; }
+#quiet-notes-preview .preview-files { width: 162px; flex-shrink: 0; background: light-dark(#f6f6f6, #252526); font-size: 12px; padding-top: 13px; border-right: 1px solid var(--vscode-panel-border); }
+#quiet-notes-preview .preview-files div { padding: 0 14px 16px; color: var(--preview-muted); }
+#quiet-notes-preview .preview-files p { padding: 4px 12px 10px; color: var(--vscode-editor-foreground); }
+#quiet-notes-preview .preview-files span { display: block; padding: 4px 12px; }
+#quiet-notes-preview .preview-files .file-child { padding-left: 27px; }
+#quiet-notes-preview .selected { background: light-dark(#e5e9ef, #37373d); }
+#quiet-notes-preview .preview-main { flex: 1; min-width: 0; }
+#quiet-notes-preview .preview-tabs { display: flex; font-size: 12px; background: light-dark(#f2f2f2, #252526); }
+#quiet-notes-preview .preview-tabs span { padding: 9px 15px; border-right: 1px solid var(--vscode-panel-border); color: var(--preview-muted); }
+#quiet-notes-preview .preview-tabs .active { background: var(--vscode-editor-background); color: var(--vscode-editor-foreground); border-top: 1px solid var(--vscode-focusBorder); }
+#quiet-notes-preview .preview-breadcrumb { padding: 8px 16px; font-size: 12px; color: var(--preview-muted); }
+#quiet-notes-preview .preview-editor { display: flex; gap: 20px; padding: 5px 20px 28px 17px; min-height: 330px; overflow-wrap: anywhere; }
+#quiet-notes-preview .preview-editor:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: -2px; }
+#quiet-notes-preview .preview-lines, #quiet-notes-preview .preview-code { margin: 0; font: 13px/1.9 Consolas, "Microsoft YaHei", monospace; }
+#quiet-notes-preview .preview-lines { color: var(--preview-muted); text-align: right; user-select: none; }
+#quiet-notes-preview .preview-code { white-space: pre-wrap; min-width: 0; }
+#quiet-notes-preview .code-purple { color: light-dark(#8c338e, #c586c0); }
+#quiet-notes-preview .code-blue { color: light-dark(#175dae, #9cdcfe); }
+#quiet-notes-preview .code-yellow { color: light-dark(#795e26, #dcdcaa); }
+#quiet-notes-preview .preview-panel-tabs { display: flex; flex-wrap: wrap; gap: 22px; border-top: 1px solid var(--vscode-panel-border); padding: 8px 16px 0; font-size: 12px; color: var(--preview-muted); }
+#quiet-notes-preview .preview-panel-tabs span { padding-bottom: 7px; }
+#quiet-notes-preview .preview-panel-tabs .active { color: var(--vscode-editor-foreground); border-bottom: 1px solid var(--vscode-focusBorder); }
+#quiet-notes-preview .preview-status { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 4px 13px; border-top: 1px solid var(--vscode-panel-border); font-size: 11px; color: var(--preview-muted); }
+#quiet-notes-preview .preview-caption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 14px; color: var(--preview-muted); font-size: 12px; }
+#quiet-notes-preview .preview-native-output { padding: 24px 16px; min-height: 145px; color: var(--preview-muted); font: 12px/1.6 Consolas, monospace; }
+#quiet-notes-preview dialog { background: var(--vscode-editor-background); color: var(--vscode-editor-foreground); border: 1px solid var(--preview-line); border-radius: 8px; padding: 24px; max-width: min(430px, 90%); }
+#quiet-notes-preview dialog::backdrop { background: light-dark(#00000040, #00000080); }
+#quiet-notes-preview dialog h2 { font-size: 18px; font-weight: 500; margin: 0 0 16px; }
+#quiet-notes-preview dialog label { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+#quiet-notes-preview dialog button, #quiet-notes-preview dialog select { font: inherit; color: inherit; background: var(--vscode-toolbar-hoverBackground); border: 1px solid var(--preview-line); border-radius: 4px; padding: 6px 12px; margin: 0 8px 12px 0; cursor: pointer; }
+#quiet-notes-preview dialog p { font-size: 12px; margin: 0 0 16px; }
+@media (max-width: 700px) {
+  body { padding: 16px; }
+  #quiet-notes-preview .preview-files { display: none; }
+  #quiet-notes-preview .preview-heading { flex-direction: column; gap: 7px; }
+  #quiet-notes-preview h1 { font-size: 20px; }
+}
+@media (max-width: 420px) {
+  #quiet-notes-preview .preview-rail { display: none; }
+  #quiet-notes-preview .preview-editor { gap: 10px; padding-left: 10px; }
+  #quiet-notes-preview .preview-tabs span { padding: 8px 10px; }
+}

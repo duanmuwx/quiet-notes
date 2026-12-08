@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quiet Notes 0.2.1 · 独立预览</title>
+  <link rel="stylesheet" href="/preview/preview.css">
+  <link rel="stylesheet" href="/media/reader.css">
+  <script defer src="/out/preview.js"></script>
+  <script defer src="/media/reader.js"></script>
+</head>
+<body>
+  <div id="quiet-notes-preview">
+    <header class="preview-heading"><div><h1>工作窗口保持原样，正文只短暂出现。</h1><p>Alt + Q 聚焦底部 Notes，空格按住显示。数字显示文件页码，隐藏后仍保留。上方代码为预览示例工程；设置和内容位于 Notes 菜单。</p></div><span class="preview-version">Quiet Notes · v0.2.1</span></header>
+    <div class="preview-window">
+      <div class="preview-title"><span>text-utils.ts — workspace</span><span>—　□　×</span></div>
+      <div class="preview-workspace">
+        <aside class="preview-rail"><span>▣</span><span>⌕</span><span>⑂</span><span>▷</span></aside>
+        <aside class="preview-files"><div>资源管理器</div><p>⌄ WORKSPACE</p><span>⌄ src</span><span class="file-child selected">text-utils.ts</span><span class="file-child">config.ts</span><span>⌄ docs</span><span class="file-child">README.md</span><span>package.json</span></aside>
+        <main class="preview-main">
+          <div class="preview-tabs"><span class="active">TS　text-utils.ts　×</span><span>config.ts</span></div>
+          <div class="preview-breadcrumb">src　›　text-utils.ts　›　normalizeEntries</div>
+          <div class="preview-editor" tabindex="0" aria-label="示例代码编辑区"><pre class="preview-lines" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15</pre><pre class="preview-code"><span class="code-purple">type</span> Entry = {
+  id: <span class="code-blue">string</span>;
+  title: <span class="code-blue">string</span>;
+  updatedAt: <span class="code-blue">number</span>;
+};
+
+<span class="code-purple">export function</span> <span class="code-yellow">normalizeEntries</span>(entries: Entry[]) {
+  <span class="code-purple">const</span> unique = <span class="code-purple">new</span> Map&lt;<span class="code-blue">string</span>, Entry&gt;();
+
+  <span class="code-purple">for</span> (<span class="code-purple">const</span> entry <span class="code-purple">of</span> entries) {
+    <span class="code-purple">if</span> (!entry.id.trim()) <span class="code-purple">continue</span>;
+    unique.set(entry.id, entry);
+  }
+
+  <span class="code-purple">return</span> [...unique.values()]
+    .sort((a, b) =&gt; b.updatedAt - a.updatedAt);
+}</pre></div>
+          <div class="preview-panel-tabs"><span>问题</span><span>输出</span><span>终端</span><span class="active">Notes</span></div>
+          <div id="preview-reader-host"></div>
+          <div class="preview-native-output" hidden>当前没有输出。</div>
+        </main>
+      </div>
+      <footer class="preview-status"><span>⑂ main　　✓</span><span>UTF-8　　TypeScript　　行 7，列 1</span></footer>
+    </div>
+    <footer class="preview-caption"><span>独立预览 · 正文仅驻留本页内存 · 未连接微信读书</span><span>Alt + Q 打开　/　Ctrl + Alt + H 收起</span></footer>
+    <dialog id="preview-source"><form method="dialog"><h2>选择内容</h2><button type="button" data-preview="demo">原创示例文字</button><button type="button" data-preview="file">本地 TXT / Markdown</button><input type="file" id="preview-file" accept=".txt,.md,.markdown" hidden><p>微信读书扫码和书架在 VS Code 扩展里使用。</p><p id="preview-source-error" role="alert"></p><button value="cancel">返回</button></form></dialog>
+    <dialog id="preview-settings"><form method="dialog"><h2>预览设置</h2><label>显示方式<select id="preview-mode"><option value="hold">按住显示，松开隐藏</option><option value="toggle">点击切换显示</option></select></label><label>鼠标输入<select id="preview-mouse-input"><option value="area">阅读区域</option><option value="icon">专用图标</option><option value="none">仅键盘</option></select></label><label>文字样式<select id="preview-text-style"><option value="plain">普通正文</option><option value="comment">代码注释</option></select></label><label>行数<select id="preview-line-count"><option value="1">1 行</option><option value="2" selected>2 行</option><option value="3">3 行</option></select></label><label>字号<input id="preview-font-size" type="range" min="12" max="20" value="14"></label><label>自动隐藏（秒）<input id="preview-auto-hide" type="number" min="2" max="30" value="8"></label><button value="save">完成</button></form></dialog>
+  </div>
+</body>
+</html>

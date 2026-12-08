@@ -1,0 +1,21 @@
+<section id="quiet-notes-reader" aria-label="Notes">
+  <div class="qn-toolbar">
+    <span class="qn-context" data-qn="status" aria-live="polite">Notes</span>
+    <span class="qn-progress" data-qn="progress" aria-label="阅读进度" hidden></span>
+    <div class="qn-actions">
+      <button type="button" class="qn-icon" data-qn="hold" aria-label="按住预览" aria-pressed="false" hidden><span aria-hidden="true">◌</span></button>
+      <button type="button" class="qn-icon" data-qn="menu-toggle" aria-label="Notes 菜单" aria-expanded="false" aria-controls="qn-menu"><span aria-hidden="true">···</span></button>
+    </div>
+  </div>
+  <div class="qn-stage" data-qn="stage" tabindex="0" role="region" aria-label="Notes 阅读区域">
+    <pre class="qn-code" data-qn="context-code" aria-label="编辑器上下文"></pre>
+    <div class="qn-excerpt" data-qn="excerpt" hidden></div>
+  </div>
+  <div id="qn-menu" class="qn-menu" data-qn="menu" aria-label="Notes 操作" hidden>
+    <button type="button" data-qn="source">选择内容</button>
+    <button type="button" data-qn="settings">阅读设置</button>
+    <button type="button" data-qn="help">使用帮助</button>
+    <button type="button" data-qn="retry" hidden>重试</button>
+  </div>
+  <div class="qn-excerpt qn-measure" data-qn="measure" aria-hidden="true"></div>
+</section>

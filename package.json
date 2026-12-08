@@ -1,0 +1,198 @@
+{
+  "name": "quiet-notes",
+  "displayName": "Quiet Notes",
+  "description": "A compact Notes panel with local workspace context.",
+  "version": "0.2.1",
+  "publisher": "local-reader",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.cjs",
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "activationEvents": [
+    "onView:quietNotes.reader"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "npm run build && tsx --test test/*.test.ts",
+    "test:ui": "playwright test",
+    "preview": "node scripts/serve.mjs",
+    "package": "npm run build && vsce package --no-dependencies --out dist/quiet-notes-0.2.1.vsix --allow-missing-repository"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "quietNotes",
+          "title": "Notes",
+          "icon": "media/notes.svg"
+        }
+      ]
+    },
+    "views": {
+      "quietNotes": [
+        {
+          "type": "webview",
+          "id": "quietNotes.reader",
+          "name": "Notes"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "quietNotes.open",
+        "title": "Quiet Notes: 打开阅读面板"
+      },
+      {
+        "command": "quietNotes.hide",
+        "title": "Quiet Notes: 隐藏并返回编辑器",
+        "icon": "$(close)"
+      },
+      {
+        "command": "quietNotes.source",
+        "title": "Quiet Notes: 选择内容",
+        "icon": "$(files)"
+      },
+      {
+        "command": "quietNotes.login",
+        "title": "Quiet Notes: 微信读书扫码登录"
+      },
+      {
+        "command": "quietNotes.logout",
+        "title": "Quiet Notes: 清除登录与阅读记录"
+      },
+      {
+        "command": "quietNotes.apiKey",
+        "title": "Quiet Notes: 配置微信读书 API Key"
+      },
+      {
+        "command": "quietNotes.demo",
+        "title": "Quiet Notes: 载入示例文字"
+      },
+      {
+        "command": "quietNotes.local",
+        "title": "Quiet Notes: 打开本地 TXT / Markdown"
+      },
+      {
+        "command": "quietNotes.shelf",
+        "title": "Quiet Notes: 微信读书书架"
+      },
+      {
+        "command": "quietNotes.settings",
+        "title": "Quiet Notes: 阅读设置",
+        "icon": "$(settings-gear)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "quietNotes.open",
+        "key": "alt+q",
+        "mac": "alt+q"
+      },
+      {
+        "command": "quietNotes.hide",
+        "key": "ctrl+alt+h",
+        "mac": "cmd+alt+h"
+      }
+    ],
+    "configuration": {
+      "title": "Quiet Notes",
+      "properties": {
+        "quietNotes.mode": {
+          "type": "string",
+          "enum": [
+            "hold",
+            "toggle"
+          ],
+          "default": "hold",
+          "enumDescriptions": [
+            "按住空格或按钮显示，松开隐藏",
+            "主动切换显示，再次切换隐藏"
+          ],
+          "description": "按住模式只在 Notes 面板内接收空格键。"
+        },
+        "quietNotes.lines": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 3,
+          "description": "每次显示的正文行数。"
+        },
+        "quietNotes.fontSize": {
+          "type": "integer",
+          "default": 14,
+          "minimum": 12,
+          "maximum": 20,
+          "description": "正文字号。"
+        },
+        "quietNotes.autoHideSeconds": {
+          "type": "integer",
+          "default": 8,
+          "minimum": 2,
+          "maximum": 30,
+          "description": "单次显示最长秒数；到时需要重新按住或点击。"
+        },
+        "quietNotes.mouseInput": {
+          "type": "string",
+          "enum": [
+            "area",
+            "icon",
+            "none"
+          ],
+          "default": "area",
+          "scope": "application",
+          "enumDescriptions": [
+            "在固定阅读区域按住或点击",
+            "使用无文字小图标",
+            "仅使用键盘"
+          ],
+          "description": "Notes 的鼠标入口；空格键始终可用。"
+        },
+        "quietNotes.textStyle": {
+          "type": "string",
+          "enum": [
+            "plain",
+            "comment"
+          ],
+          "default": "plain",
+          "scope": "application",
+          "enumDescriptions": [
+            "普通便签文字",
+            "代码注释外观"
+          ],
+          "description": "正文显示样式，不改变原文与阅读位置。"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "htmlparser2": "^10.0.0",
+    "qrcode": "^1.5.4",
+    "tough-cookie": "^5.1.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@types/node": "^22.0.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/vscode": "1.95.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.27.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.0"
+  }
+}

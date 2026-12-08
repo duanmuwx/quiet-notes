@@ -1,0 +1,55 @@
+#quiet-notes-reader {
+  --qn-bg: var(--vscode-panel-background, var(--vscode-editor-background, #1e1e1e));
+  --qn-fg: var(--vscode-editor-foreground, #d4d4d4);
+  --qn-muted: var(--vscode-descriptionForeground, #a0a0a0);
+  --qn-hover: var(--vscode-toolbar-hoverBackground, #333333);
+  --qn-focus: var(--vscode-focusBorder, #6a9bd0);
+  --qn-size: 14px;
+  --qn-lines: 2;
+  box-sizing: border-box;
+  position: relative;
+  padding: 6px 12px 10px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--qn-fg);
+  background: var(--qn-bg);
+  font: 12px/1.5 var(--vscode-font-family, "Segoe UI", "Microsoft YaHei", sans-serif);
+}
+#quiet-notes-reader * { box-sizing: border-box; }
+#quiet-notes-reader [hidden] { display: none !important; }
+#quiet-notes-reader .qn-toolbar, #quiet-notes-reader .qn-actions { display: flex; align-items: center; }
+#quiet-notes-reader .qn-toolbar { justify-content: space-between; gap: 8px; min-width: 0; }
+#quiet-notes-reader .qn-context { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--qn-muted); }
+#quiet-notes-reader .qn-context { flex: 1; min-width: 0; }
+#quiet-notes-reader .qn-progress { flex-shrink: 0; white-space: nowrap; color: var(--qn-muted); font-variant-numeric: tabular-nums; font-size: 11px; }
+#quiet-notes-reader .qn-actions { flex-shrink: 0; gap: 2px; }
+#quiet-notes-reader button {
+  border: 1px solid transparent; border-radius: 3px; padding: 4px 8px;
+  background: transparent; color: var(--qn-muted); font: inherit; cursor: pointer;
+}
+#quiet-notes-reader button:hover { background: var(--qn-hover); color: var(--qn-fg); }
+#quiet-notes-reader button:focus-visible, #quiet-notes-reader .qn-stage:focus-visible { outline: 1px solid var(--qn-focus); outline-offset: 2px; }
+#quiet-notes-reader .qn-icon { min-width: 28px; height: 26px; padding: 1px 5px; user-select: none; touch-action: none; }
+#quiet-notes-reader .qn-stage {
+  height: calc(var(--qn-size) * 1.85 * var(--qn-lines));
+  min-height: calc(var(--qn-size) * 1.85 * var(--qn-lines));
+  max-height: calc(var(--qn-size) * 1.85 * var(--qn-lines));
+  margin-top: 6px; position: relative; min-width: 0; outline: none; touch-action: none;
+}
+#quiet-notes-reader .qn-excerpt, #quiet-notes-reader .qn-code {
+  font: var(--qn-size)/1.85 var(--vscode-editor-font-family, Consolas, "Microsoft YaHei", monospace);
+  white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-all;
+  tab-size: 2; margin: 0; border: 0; min-width: 0;
+}
+#quiet-notes-reader .qn-code { height: 100%; overflow: hidden; color: var(--qn-muted); user-select: none; }
+#quiet-notes-reader .qn-excerpt { position: absolute; inset: 0; width: 100%; }
+#quiet-notes-reader[data-text-style="comment"] .qn-excerpt { padding-left: 3ch; }
+#quiet-notes-reader[data-text-style="comment"] .qn-excerpt::before { content: "//"; position: absolute; left: 0; top: 0; color: var(--qn-muted); }
+#quiet-notes-reader .qn-measure { position: fixed; inset: auto; top: -100000px; left: 0; visibility: hidden; pointer-events: none; height: auto; }
+#quiet-notes-reader .qn-menu {
+  position: absolute; z-index: 3; top: 34px; right: 10px; max-width: calc(100% - 20px);
+  padding: 4px; border: 1px solid var(--vscode-menu-border, #454545);
+  background: var(--vscode-menu-background, var(--qn-bg)); box-shadow: 0 3px 10px #0004;
+}
+#quiet-notes-reader .qn-menu button { display: block; width: 100%; text-align: left; overflow-wrap: anywhere; }
+@media (max-width: 480px) { #quiet-notes-reader { padding-right: 9px; padding-left: 9px; } }
